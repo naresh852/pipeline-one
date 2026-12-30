@@ -24,8 +24,8 @@ jobs:
           app-id: ${{ secrets.CLIENT_ID }}
           client-secret: ${{ secrets.CLIENT_SECRET }}
           tenant-id: ${{ secrets.TENANT_ID }}
-          solution-name: ServiceRequestApp
-          solution-output-file: out/ServiceRequestApp.zip
+          solution-name: SolutionProject
+          solution-output-file: out/SolutionProject.zip
           managed: false
 
       - name: Export Managed Solution from Dev
@@ -35,15 +35,15 @@ jobs:
           app-id: ${{ secrets.CLIENT_ID }}
           client-secret: ${{ secrets.CLIENT_SECRET }}
           tenant-id: ${{ secrets.TENANT_ID }}
-          solution-name: ServiceRequestApp
-          solution-output-file: out/ServiceRequestApp_managed.zip
+          solution-name: SolutionProject
+          solution-output-file: out/SolutionProject_managed.zip
           managed: true
 
       - name: Unpack Solution into Source Control
         uses: microsoft/powerplatform-actions/unpack-solution@v1
         with:
-          solution-file: out/ServiceRequestApp.zip
-          solution-folder: solutions/ServiceRequestApp
+          solution-file: out/SolutionProject.zip
+          solution-folder: solutions/SolutionProject
           solution-type: Both
           overwrite-files: true
 
@@ -55,6 +55,6 @@ jobs:
           git config user.email 'actions@users.noreply.github.com'
           git checkout -b export/${{ github.run_id }}
           git add solutions
-          git commit -m 'Export ServiceRequestApp from Dev' || exit 0
+          git commit -m 'Export SolutionProject from Dev' || exit 0
           git push origin HEAD
           gh pr create --fill --base main
