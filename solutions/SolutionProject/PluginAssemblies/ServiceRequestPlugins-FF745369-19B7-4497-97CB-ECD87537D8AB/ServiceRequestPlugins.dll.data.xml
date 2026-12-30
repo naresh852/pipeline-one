@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PluginAssembly FullName="ServiceRequest.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=dc36b771374d4a5b" PluginAssemblyId="ff745369-19b7-4497-97cb-ecd87537d8ab" CustomizationLevel="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsolationMode>2</IsolationMode>
+  <SourceType>0</SourceType>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <FileName>/PluginAssemblies/ServiceRequestPlugins-FF745369-19B7-4497-97CB-ECD87537D8AB/ServiceRequestPlugins.dll</FileName>
+  <PluginTypes>
+    <PluginType AssemblyQualifiedName="ServiceRequest.Plugins.Plugin1, ServiceRequest.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=dc36b771374d4a5b" PluginTypeId="39ae43c1-7675-4bd5-a209-6592439615e1" Name="ServiceRequest.Plugins.Plugin1">
+      <FriendlyName>3c794250-93f0-4ec4-aec5-71b767edef93</FriendlyName>
+    </PluginType>
+  </PluginTypes>
+</PluginAssembly>
