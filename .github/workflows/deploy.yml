@@ -1,0 +1,62 @@
+name: build-and-deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      # Uncomment once your C# test project is inside this repo
+      # - name: Run unit tests
+      #   run: dotnet test
+
+      - name: Install Power Platform CLI
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Pack Managed Solution
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: solutions/SolutionProject
+          solution-file: out/SolutionProject_managed.zip
+          solution-type: Managed
+
+      - name: Upload Solution Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: solution
+          path: out/SolutionProject_managed.zip
+
+#  deploy-test:
+#    needs: build
+#    runs-on: ubuntu-latest
+#    environment: test
+#    steps:
+#      - name: Download Solution Artifact
+#        uses: actions/download-artifact@v4
+#        with:
+#          name: solution
+#          path: out
+#
+#      - name: Install Power Platform CLI
+#        uses: microsoft/powerplatform-actions/actions-install@v1
+#
+#      - name: Import Managed Solution to Test
+#        uses: microsoft/powerplatform-actions/import-solution@v1
+#        with:
+#          environment-url: ${{ vars.TEST_URL }}
+#          app-id: ${{ secrets.CLIENT_ID }}
+#          client-secret: ${{ secrets.CLIENT_SECRET }}
+#          tenant-id: ${{ secrets.TENANT_ID }}
+#          solution-file: out/SolutionProject_managed.zip
+#          force-overwrite: true
+#          publish-changes: true
