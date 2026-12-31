@@ -58,3 +58,26 @@ jobs:
           solution-file: out/SolutionProject_managed.zip
           force-overwrite: true
           publish-changes: true
+  deploy-prod:
+    needs: deploy-test
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - name: Download Solution Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: solution
+          path: out
+
+      - name: Install Power Platform CLI
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Import Managed Solution to Prod
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PROD_URL }}
+          app-id: ${{ secrets.CLIENT_ID }}
+          client-secret: ${{ secrets.CLIENT_SECRET }}
+          tenant-id: ${{ secrets.TENANT_ID }}
+          solution-file: out/SolutionProject_managed.zip
+          publish-changes: true
