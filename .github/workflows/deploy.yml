@@ -4,15 +4,19 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 #v4
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 #v4
         with:
           dotnet-version: 8.0.x
 
@@ -21,17 +25,17 @@ jobs:
       #   run: dotnet test
 
       - name: Install Power Platform CLI
-        uses: microsoft/powerplatform-actions/actions-install@v1
+        uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 #v1
 
       - name: Pack Managed Solution
-        uses: microsoft/powerplatform-actions/pack-solution@v1
+        uses: microsoft/powerplatform-actions/pack-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 #v1
         with:
           solution-folder: solutions/SolutionProject
           solution-file: out/SolutionProject_managed.zip
           solution-type: Managed
 
       - name: Upload Solution Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 #v4
         with:
           name: solution
           path: out/SolutionProject_managed.zip
@@ -42,7 +46,7 @@ jobs:
     environment: test
     steps:
       - name: Download Solution Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 #v4
         with:
           name: solution
           path: out   
@@ -70,10 +74,10 @@ jobs:
           path: out
 
       - name: Install Power Platform CLI
-        uses: microsoft/powerplatform-actions/actions-install@v1
+        uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 #v1
 
       - name: Import Managed Solution to Prod
-        uses: microsoft/powerplatform-actions/import-solution@v1
+        uses: microsoft/powerplatform-actions/import-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 #v1
         with:
           environment-url: ${{ vars.PROD_URL }}
           app-id: ${{ secrets.CLIENT_ID }}
