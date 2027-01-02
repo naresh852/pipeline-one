@@ -35,6 +35,15 @@ jobs:
           solution-file: out/SolutionProject_managed.zip
           solution-type: Managed
 
+      - name: Run Power Platform Solution Checker
+        uses: microsoft/powerplatform-actions/check-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
+        with:
+          path: out/SolutionProject_managed.zip
+          geo: India
+          error-level: HighIssueCount
+          error-threshold: 0
+          rule-override: ""
+
       - name: Upload Solution Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 #v4
         with:
