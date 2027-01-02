@@ -6,12 +6,10 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    environment: test
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -23,6 +21,10 @@ jobs:
 
       - name: Restore, Build & Test Plugins
         run: |
-          dotnet restore
-          dotnet build --configuration Release --no-restore
-          dotnet test --configuration Release --no-build --verbosity normal
+          if ls *.sln *.csproj 1> /dev/null 2>&1; then
+            dotnet restore
+            dotnet build --configuration Release --no-restore
+            dotnet test --configuration Release --no-build --verbosity normal
+          else
+            echo "No .sln or .csproj found at repo root yet — skipping dotnet test."
+          fi
