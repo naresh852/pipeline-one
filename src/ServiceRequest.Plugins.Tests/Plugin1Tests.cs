@@ -7,6 +7,6 @@ public class Plugin1Tests
     [Fact]
     public void SanityCheck_Passes()
     {
-        Assert.Equal("High", "High");
+        Assert.Equal("WRONG_VALUE", "High");
     }
 }
