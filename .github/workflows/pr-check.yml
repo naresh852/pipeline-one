@@ -19,12 +19,17 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      #- name: Restore, Build & Test Plugins
+      #  run: |
+      #    if ls *.sln *.csproj 1> /dev/null 2>&1; then
+      #      dotnet restore
+      #      dotnet build --configuration Release --no-restore
+      #      dotnet test --configuration Release --no-build --verbosity normal
+      #    else
+      #      echo "No .sln or .csproj found at repo root yet — skipping dotnet test."
+      #    fi
       - name: Restore, Build & Test Plugins
         run: |
-          if ls *.sln *.csproj 1> /dev/null 2>&1; then
-            dotnet restore
-            dotnet build --configuration Release --no-restore
-            dotnet test --configuration Release --no-build --verbosity normal
-          else
-            echo "No .sln or .csproj found at repo root yet — skipping dotnet test."
-          fi
+          dotnet restore src/ServiceRequest.Plugins.Tests/ServiceRequest.Plugins.Tests.csproj
+          dotnet build src/ServiceRequest.Plugins.Tests/ServiceRequest.Plugins.Tests.csproj --configuration Release --no-restore
+          dotnet test src/ServiceRequest.Plugins.Tests/ServiceRequest.Plugins.Tests.csproj --configuration Release --no-build --verbosity normal
