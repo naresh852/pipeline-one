@@ -76,6 +76,15 @@ jobs:
           solution-file: out/SolutionProject_managed.zip
           force-overwrite: true
           publish-changes: true
+      - name: Run Smoke Test
+        env:
+          ENV_URL: ${{ vars.TEST_URL }} # use vars.PROD_URL in deploy-prod
+          TENANT_ID: ${{ secrets.TENANT_ID }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          #CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+        run: |
+          pip install --quiet msal requests
+          python scripts/smoke_test.py
 
   deploy-prod:
     needs: deploy-test
@@ -100,3 +109,12 @@ jobs:
           tenant-id: ${{ secrets.TENANT_ID }}
           solution-file: out/SolutionProject_managed.zip
           publish-changes: true
+      - name: Run Smoke Test
+        env:
+          ENV_URL: ${{ vars.PROD_URL }} # use vars.PROD_URL in deploy-prod
+          TENANT_ID: ${{ secrets.TENANT_ID }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          #CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+        run: |
+          pip install --quiet msal requests
+          python scripts/smoke_test.py
