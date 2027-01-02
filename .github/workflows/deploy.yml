@@ -67,7 +67,7 @@ jobs:
         uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
 
       - name: Import Managed Solution to Test
-        uses: microsoft/powerplatform-actions/import-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
+        uses: microsoft/powerplatform-actions/import-solution@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           environment-url: ${{ vars.TEST_URL }}
           app-id: ${{ secrets.CLIENT_ID }}
@@ -92,7 +92,7 @@ jobs:
         uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
 
       - name: Import Managed Solution to Prod
-        uses: microsoft/powerplatform-actions/import-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
+        uses: microsoft/powerplatform-actions/import-solution@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
         with:
           environment-url: ${{ vars.PROD_URL }}
           app-id: ${{ secrets.CLIENT_ID }}
