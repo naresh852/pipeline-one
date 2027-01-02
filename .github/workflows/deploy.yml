@@ -40,7 +40,7 @@ jobs:
         with:
           environment-url: ${{ vars.TEST_URL }}
           app-id: ${{ secrets.CLIENT_ID }}
-          client-secret: ${{ secrets.CLIENT_SECRET }}
+          #client-secret: ${{ secrets.CLIENT_SECRET }}
           tenant-id: ${{ secrets.TENANT_ID }}
           path: out/SolutionProject_managed.zip
           geo: India
@@ -71,7 +71,7 @@ jobs:
         with:
           environment-url: ${{ vars.TEST_URL }}
           app-id: ${{ secrets.CLIENT_ID }}
-          client-secret: ${{ secrets.CLIENT_SECRET }}
+          #client-secret: ${{ secrets.CLIENT_SECRET }}
           tenant-id: ${{ secrets.TENANT_ID }}
           solution-file: out/SolutionProject_managed.zip
           force-overwrite: true
@@ -96,7 +96,7 @@ jobs:
         with:
           environment-url: ${{ vars.PROD_URL }}
           app-id: ${{ secrets.CLIENT_ID }}
-          client-secret: ${{ secrets.CLIENT_SECRET }}
+          #client-secret: ${{ secrets.CLIENT_SECRET }}
           tenant-id: ${{ secrets.TENANT_ID }}
           solution-file: out/SolutionProject_managed.zip
           publish-changes: true
