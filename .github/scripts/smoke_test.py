@@ -1,19 +1,9 @@
 import os
 import sys
-import msal
 import requests
 
 env = os.environ["ENV_URL"].rstrip("/")
-app = msal.ConfidentialClientApplication(
-    os.environ["CLIENT_ID"],
-    authority=f"https://login.microsoftonline.com/{os.environ['TENANT_ID']}",
-    client_credential=os.environ["CLIENT_SECRET"],
-)
-result = app.acquire_token_for_client(scopes=[f"{env}/.default"])
-token = result.get("access_token")
-if not token:
-    print(f"Auth failed: {result.get('error_description')}")
-    sys.exit(1)
+token = os.environ["ACCESS_TOKEN"]
 
 r = requests.get(
     f"{env}/api/data/v9.2/nar_servicerequests?$top=1",

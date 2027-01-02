@@ -84,9 +84,18 @@ jobs:
           ENV_URL: ${{ vars.TEST_URL }} # use vars.PROD_URL in deploy-prod
           TENANT_ID: ${{ secrets.TENANT_ID }}
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
-          #CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
         run: |
-          pip install --quiet msal requests
+          pip install --quiet requests
+          OIDC_JWT=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | jq -r '.value')
+          ACCESS_TOKEN=$(curl -sS -X POST "https://login.microsoftonline.com/$TENANT_ID/oauth2/v2.0/token" \
+            -d "client_id=$CLIENT_ID" \
+            -d "scope=$ENV_URL/.default" \
+            -d "client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer" \
+            -d "client_assertion=$OIDC_JWT" \
+            -d "grant_type=client_credentials" | jq -r '.access_token')
+          echo "::add-mask::$ACCESS_TOKEN"
+          export ACCESS_TOKEN
           python scripts/smoke_test.py
 
   deploy-prod:
@@ -96,7 +105,7 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        
+
       - name: Download Solution Artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -120,7 +129,16 @@ jobs:
           ENV_URL: ${{ vars.PROD_URL }} # use vars.PROD_URL in deploy-prod
           TENANT_ID: ${{ secrets.TENANT_ID }}
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
-          #CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
         run: |
-          pip install --quiet msal requests
+          pip install --quiet requests
+          OIDC_JWT=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | jq -r '.value')
+          ACCESS_TOKEN=$(curl -sS -X POST "https://login.microsoftonline.com/$TENANT_ID/oauth2/v2.0/token" \
+            -d "client_id=$CLIENT_ID" \
+            -d "scope=$ENV_URL/.default" \
+            -d "client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer" \
+            -d "client_assertion=$OIDC_JWT" \
+            -d "grant_type=client_credentials" | jq -r '.access_token')
+          echo "::add-mask::$ACCESS_TOKEN"
+          export ACCESS_TOKEN
           python scripts/smoke_test.py
