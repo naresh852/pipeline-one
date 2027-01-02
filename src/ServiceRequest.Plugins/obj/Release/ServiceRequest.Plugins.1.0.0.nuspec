@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>ServiceRequest.Plugins</id>
+    <version>1.0.0</version>
+    <authors>nareshdev</authors>
+    <description>This is a sample nuget package which contains a Dataverse plugin and its runtime dependencies like Newtonsoft.Json</description>
+    <repository type="git" />
+    <dependencies>
+      <group targetFramework=".NETFramework4.6.2" />
+    </dependencies>
+  </metadata>
+</package>

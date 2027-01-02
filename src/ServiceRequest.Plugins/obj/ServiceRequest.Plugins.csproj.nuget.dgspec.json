@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\nares\\Git_Hub_All_Related_Learning_Repos\\ALM\\Pipeline one\\pipeline one\\src\\ServiceRequest.Plugins\\ServiceRequest.Plugins.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\nares\\Git_Hub_All_Related_Learning_Repos\\ALM\\Pipeline one\\pipeline one\\src\\ServiceRequest.Plugins\\ServiceRequest.Plugins.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\nares\\Git_Hub_All_Related_Learning_Repos\\ALM\\Pipeline one\\pipeline one\\src\\ServiceRequest.Plugins\\ServiceRequest.Plugins.csproj",
+        "projectName": "ServiceRequest.Plugins",
+        "projectPath": "C:\\Users\\nares\\Git_Hub_All_Related_Learning_Repos\\ALM\\Pipeline one\\pipeline one\\src\\ServiceRequest.Plugins\\ServiceRequest.Plugins.csproj",
+        "packagesPath": "C:\\Users\\nares\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\nares\\Git_Hub_All_Related_Learning_Repos\\ALM\\Pipeline one\\pipeline one\\src\\ServiceRequest.Plugins\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\nares\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net462"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net462": {
+            "framework": "net462",
+            "targetAlias": "net462",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+        "net462": {
+          "framework": "net462",
+          "targetAlias": "net462",
+          "dependencies": {
+            "Microsoft.CrmSdk.CoreAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.2.*, )"
+            },
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.*, )"
+            },
+            "Microsoft.PowerApps.MSBuild.Plugin": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.*, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

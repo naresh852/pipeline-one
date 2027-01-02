@@ -1,0 +1,2 @@
+C:\Users\nares\Git_Hub_All_Related_Learning_Repos\ALM\Pipeline one\pipeline one\src\ServiceRequest.Plugins\bin\Debug\net462\publish\ServiceRequest.Plugins.dll
+C:\Users\nares\Git_Hub_All_Related_Learning_Repos\ALM\Pipeline one\pipeline one\src\ServiceRequest.Plugins\bin\Debug\net462\publish\ServiceRequest.Plugins.pdb

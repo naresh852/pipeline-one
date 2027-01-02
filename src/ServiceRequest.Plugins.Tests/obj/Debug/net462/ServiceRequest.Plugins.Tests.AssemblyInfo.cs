@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ServiceRequest.Plugins.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bfef52b8ce726b4dfb759555b9e71874568ceeea")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f3f360f5843a9f431a4da3694a53be7901e70e36")]
 [assembly: System.Reflection.AssemblyProductAttribute("ServiceRequest.Plugins.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ServiceRequest.Plugins.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

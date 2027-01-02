@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = ServiceRequest.Plugins
+build_property.ProjectDir = C:\Users\nares\Git_Hub_All_Related_Learning_Repos\ALM\Plugin_auto_update_to_test_prod\Day6_CleanStart\ServiceRequest.Plugins\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 
